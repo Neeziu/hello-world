@@ -1,18 +1,340 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="pl">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-  <title>my-first-website</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Marketing Doc Generator</title>
+  <link href="styles.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-
 <body>
 
-<img src="https://octodex.github.com/images/daftpunktocat-thomas.gif" id="octocat" alt="octocat-gif" />
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="container">
+      <h1 class="logo">AI Marketing Doc Generator</h1>
+      <p class="tagline">Generuj 4 profesjonalne dokumenty marketingowe z pomocą AI</p>
+    </div>
+  </header>
 
-<!-- Change this code here by copy and pasting your template on line 15 -->
-<p>Welcome to your first GitHub Pages website!</p>
+  <!-- STEP INDICATOR -->
+  <nav class="step-indicator">
+    <div class="container step-row">
+      <div class="step active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label">Konfiguracja</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label">Research</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label">Avatar & Oferta</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="4">
+        <span class="step-num">4</span>
+        <span class="step-label">Beliefs</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" data-step="5">
+        <span class="step-num">5</span>
+        <span class="step-label">Wyniki</span>
+      </div>
+    </div>
+  </nav>
 
+  <!-- MAIN CONTENT -->
+  <main class="container main-content">
+
+    <!-- ==================== STEP 1: CONFIGURATION ==================== -->
+    <section class="step-panel active" id="panel-1">
+      <h2>Konfiguracja projektu</h2>
+      <p class="section-desc">Podaj informacje o swoim produkcie i klucz API, a następnie dołącz wymagane pliki.</p>
+
+      <div class="card">
+        <h3>Informacje podstawowe</h3>
+        <div class="form-group">
+          <label for="api-key">Klucz API OpenAI</label>
+          <input type="password" id="api-key" placeholder="sk-..." autocomplete="off" />
+          <small>Klucz jest przechowywany wyłącznie w przeglądarce i nigdy nie opuszcza Twojego urządzenia.</small>
+        </div>
+        <div class="form-group">
+          <label for="model-select">Model AI</label>
+          <select id="model-select">
+            <option value="gpt-4o">GPT-4o (zalecany)</option>
+            <option value="gpt-4o-mini">GPT-4o Mini (szybszy / tańszy)</option>
+            <option value="gpt-4-turbo">GPT-4 Turbo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="product-desc">Opis produktu i grupy docelowej</label>
+          <textarea id="product-desc" rows="4" placeholder="Np. Sprzedajemy organiczny krem przeciwzmarszczkowy dla kobiet 35-55 lat, które szukają naturalnych rozwiązań anti-aging..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Plik strony sprzedażowej (Sales Page PDF)</h3>
+        <p class="card-desc">Dołącz PDF lub zrzut ekranu swojej aktualnej strony sprzedażowej.</p>
+        <div class="upload-zone" id="upload-salespage">
+          <div class="upload-icon">&#128196;</div>
+          <p>Przeciągnij plik tutaj lub <strong>kliknij, aby wybrać</strong></p>
+          <p class="upload-formats">PDF, PNG, JPG, TXT</p>
+          <input type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" hidden />
+        </div>
+        <div class="file-list" id="files-salespage"></div>
+      </div>
+
+      <div class="card">
+        <h3>Dokumenty badawcze (Research Methodology)</h3>
+        <p class="card-desc">Dołącz dokumenty, które uczą jak przeprowadzać głęboki research w celu pisania perswazyjnego copy. (opcjonalne)</p>
+        <div class="upload-zone" id="upload-research-docs">
+          <div class="upload-icon">&#128218;</div>
+          <p>Przeciągnij pliki tutaj lub <strong>kliknij, aby wybrać</strong></p>
+          <p class="upload-formats">PDF, TXT &mdash; możesz dodać wiele plików</p>
+          <input type="file" accept=".pdf,.txt" multiple hidden />
+        </div>
+        <div class="file-list" id="files-research-docs"></div>
+      </div>
+
+      <div class="card">
+        <h3>Szablon Avatar Sheet</h3>
+        <p class="card-desc">Dołącz szablon arkusza Avatara klienta.</p>
+        <div class="upload-zone" id="upload-avatar-template">
+          <div class="upload-icon">&#128100;</div>
+          <p>Przeciągnij plik tutaj lub <strong>kliknij, aby wybrać</strong></p>
+          <p class="upload-formats">PDF, TXT</p>
+          <input type="file" accept=".pdf,.txt" hidden />
+        </div>
+        <div class="file-list" id="files-avatar-template"></div>
+      </div>
+
+      <div class="card">
+        <h3>Szablon Offer Brief</h3>
+        <p class="card-desc">Dołącz szablon dokumentu Offer Brief.</p>
+        <div class="upload-zone" id="upload-offer-template">
+          <div class="upload-icon">&#128203;</div>
+          <p>Przeciągnij plik tutaj lub <strong>kliknij, aby wybrać</strong></p>
+          <p class="upload-formats">PDF, TXT</p>
+          <input type="file" accept=".pdf,.txt" hidden />
+        </div>
+        <div class="file-list" id="files-offer-template"></div>
+      </div>
+
+      <div class="card">
+        <h3>Dodatkowe pliki (opcjonalne)</h3>
+        <p class="card-desc">Inne dokumenty, które mogą pomóc AI w lepszym zrozumieniu Twojego produktu.</p>
+        <div class="upload-zone" id="upload-extra">
+          <div class="upload-icon">&#128193;</div>
+          <p>Przeciągnij pliki tutaj lub <strong>kliknij, aby wybrać</strong></p>
+          <p class="upload-formats">PDF, TXT &mdash; możesz dodać wiele plików</p>
+          <input type="file" accept=".pdf,.txt" multiple hidden />
+        </div>
+        <div class="file-list" id="files-extra"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-start">Rozpocznij generowanie &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: RESEARCH DOC ==================== -->
+    <section class="step-panel" id="panel-2">
+      <h2>Generowanie Research Document</h2>
+      <p class="section-desc">AI analizuje Twoją stronę sprzedażową, uczy się metodologii badawczej i tworzy pełny dokument badawczy.</p>
+
+      <div class="card generation-card">
+        <div class="gen-step" id="gen-research-1">
+          <div class="gen-step-header">
+            <span class="gen-step-icon pending">&#9711;</span>
+            <span>Krok 1/3 &mdash; Analiza strony sprzedażowej</span>
+          </div>
+          <div class="gen-step-output"></div>
+        </div>
+        <div class="gen-step" id="gen-research-2">
+          <div class="gen-step-header">
+            <span class="gen-step-icon pending">&#9711;</span>
+            <span>Krok 2/3 &mdash; Analiza metodologii badawczej</span>
+          </div>
+          <div class="gen-step-output"></div>
+        </div>
+        <div class="gen-step" id="gen-research-3">
+          <div class="gen-step-header">
+            <span class="gen-step-icon pending">&#9711;</span>
+            <span>Krok 3/3 &mdash; Generowanie prompta Deep Research</span>
+          </div>
+          <div class="gen-step-output"></div>
+        </div>
+      </div>
+
+      <div class="result-preview" id="preview-research" hidden>
+        <h3>Podgląd: ResearchDOC</h3>
+        <div class="preview-content"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-back-2">&larr; Wróć</button>
+        <button class="btn btn-primary" id="btn-gen-research">Generuj Research Document</button>
+        <button class="btn btn-primary" id="btn-next-3" hidden>Dalej &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: AVATAR & OFFER BRIEF ==================== -->
+    <section class="step-panel" id="panel-3">
+      <h2>Generowanie Avatar Sheet & Offer Brief</h2>
+      <p class="section-desc">Na podstawie przeprowadzonego researchu AI wypełnia szablon Avatara klienta i dokumentu Offer Brief.</p>
+
+      <div class="card generation-card">
+        <div class="gen-step" id="gen-avatar-1">
+          <div class="gen-step-header">
+            <span class="gen-step-icon pending">&#9711;</span>
+            <span>Krok 1/2 &mdash; Wypełnianie Avatar Sheet</span>
+          </div>
+          <div class="gen-step-output"></div>
+        </div>
+        <div class="gen-step" id="gen-avatar-2">
+          <div class="gen-step-header">
+            <span class="gen-step-icon pending">&#9711;</span>
+            <span>Krok 2/2 &mdash; Wypełnianie Offer Brief</span>
+          </div>
+          <div class="gen-step-output"></div>
+        </div>
+      </div>
+
+      <div class="result-preview" id="preview-avatar" hidden>
+        <h3>Podgląd: Avatar Sheet</h3>
+        <div class="preview-content"></div>
+      </div>
+      <div class="result-preview" id="preview-offer" hidden>
+        <h3>Podgląd: Offer Brief</h3>
+        <div class="preview-content"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-back-3">&larr; Wróć</button>
+        <button class="btn btn-primary" id="btn-gen-avatar">Generuj Avatar & Offer Brief</button>
+        <button class="btn btn-primary" id="btn-next-4" hidden>Dalej &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: NECESSARY BELIEFS ==================== -->
+    <section class="step-panel" id="panel-4">
+      <h2>Generowanie Necessary Beliefs</h2>
+      <p class="section-desc">AI analizuje metodologię E5 i na podstawie wszystkich dokumentów tworzy listę kluczowych przekonań klienta.</p>
+
+      <div class="card generation-card">
+        <div class="gen-step" id="gen-beliefs-1">
+          <div class="gen-step-header">
+            <span class="gen-step-icon pending">&#9711;</span>
+            <span>Krok 1/2 &mdash; Analiza transkryptu E5 Method</span>
+          </div>
+          <div class="gen-step-output"></div>
+        </div>
+        <div class="gen-step" id="gen-beliefs-2">
+          <div class="gen-step-header">
+            <span class="gen-step-icon pending">&#9711;</span>
+            <span>Krok 2/2 &mdash; Tworzenie Necessary Beliefs</span>
+          </div>
+          <div class="gen-step-output"></div>
+        </div>
+      </div>
+
+      <div class="result-preview" id="preview-beliefs" hidden>
+        <h3>Podgląd: Necessary Beliefs</h3>
+        <div class="preview-content"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-back-4">&larr; Wróć</button>
+        <button class="btn btn-primary" id="btn-gen-beliefs">Generuj Necessary Beliefs</button>
+        <button class="btn btn-primary" id="btn-next-5" hidden>Dalej &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 5: RESULTS ==================== -->
+    <section class="step-panel" id="panel-5">
+      <h2>Twoje dokumenty są gotowe!</h2>
+      <p class="section-desc">Poniżej znajdziesz wszystkie 4 wygenerowane dokumenty marketingowe. Możesz je pobrać lub skopiować.</p>
+
+      <div class="results-grid">
+        <div class="result-card" id="result-research">
+          <div class="result-card-icon">&#128209;</div>
+          <h3>ResearchDOC</h3>
+          <p>Pełny dokument badawczy produktu</p>
+          <div class="result-card-actions">
+            <button class="btn btn-small btn-primary" data-action="download" data-doc="research">Pobierz</button>
+            <button class="btn btn-small btn-secondary" data-action="copy" data-doc="research">Kopiuj</button>
+            <button class="btn btn-small btn-secondary" data-action="preview" data-doc="research">Podgląd</button>
+          </div>
+        </div>
+
+        <div class="result-card" id="result-avatar">
+          <div class="result-card-icon">&#128100;</div>
+          <h3>AvatarDOC</h3>
+          <p>Profil Avatara idealnego klienta</p>
+          <div class="result-card-actions">
+            <button class="btn btn-small btn-primary" data-action="download" data-doc="avatar">Pobierz</button>
+            <button class="btn btn-small btn-secondary" data-action="copy" data-doc="avatar">Kopiuj</button>
+            <button class="btn btn-small btn-secondary" data-action="preview" data-doc="avatar">Podgląd</button>
+          </div>
+        </div>
+
+        <div class="result-card" id="result-offer">
+          <div class="result-card-icon">&#128203;</div>
+          <h3>Offer Brief</h3>
+          <p>Dokument briefu ofertowego</p>
+          <div class="result-card-actions">
+            <button class="btn btn-small btn-primary" data-action="download" data-doc="offer">Pobierz</button>
+            <button class="btn btn-small btn-secondary" data-action="copy" data-doc="offer">Kopiuj</button>
+            <button class="btn btn-small btn-secondary" data-action="preview" data-doc="offer">Podgląd</button>
+          </div>
+        </div>
+
+        <div class="result-card" id="result-beliefs">
+          <div class="result-card-icon">&#128161;</div>
+          <h3>Necessary Beliefs</h3>
+          <p>Kluczowe przekonania klienta</p>
+          <div class="result-card-actions">
+            <button class="btn btn-small btn-primary" data-action="download" data-doc="beliefs">Pobierz</button>
+            <button class="btn btn-small btn-secondary" data-action="copy" data-doc="beliefs">Kopiuj</button>
+            <button class="btn btn-small btn-secondary" data-action="preview" data-doc="beliefs">Podgląd</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-back-5">&larr; Wróć</button>
+        <button class="btn btn-primary" id="btn-download-all">Pobierz wszystkie dokumenty (ZIP)</button>
+        <button class="btn btn-secondary" id="btn-restart">Zacznij od nowa</button>
+      </div>
+
+      <!-- Full doc preview modal -->
+      <div class="modal-overlay" id="doc-modal" hidden>
+        <div class="modal">
+          <div class="modal-header">
+            <h3 id="modal-title">Podgląd dokumentu</h3>
+            <button class="modal-close" id="modal-close">&times;</button>
+          </div>
+          <div class="modal-body" id="modal-body"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="container">
+      <p>AI Marketing Doc Generator &mdash; Twoje dane pozostają w przeglądarce. Klucz API nie jest nigdzie zapisywany.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
